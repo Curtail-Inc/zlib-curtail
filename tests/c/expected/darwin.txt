@@ -1,0 +1,251 @@
+zlibVersion 1.3.1 ZLIB_VERSION 1.3.1
+adler32 472223dc crc32 6e93a3da
+adler32_combine 472223dc crc32_combine 6e93a3da crc32_combine_op 6e93a3da
+deflate level -1 strategy 0 bits 15: 28668 bytes crc 8db89934 ok
+deflate level -1 strategy 0 bits -15: 28662 bytes crc 0610100b ok
+deflate level -1 strategy 0 bits 31: 28680 bytes crc d2bf8f4f ok
+deflate level -1 strategy 0 bits 9: 33016 bytes crc e48b0fe4 ok
+deflate level -1 strategy 1 bits 15: 28672 bytes crc 8ec8585e ok
+deflate level -1 strategy 1 bits -15: 28666 bytes crc 2dff436c ok
+deflate level -1 strategy 1 bits 31: 28684 bytes crc 94aed252 ok
+deflate level -1 strategy 1 bits 9: 32394 bytes crc 5ea78975 ok
+deflate level -1 strategy 2 bits 15: 52311 bytes crc 9534c1f9 ok
+deflate level -1 strategy 2 bits -15: 52305 bytes crc b1dc2de8 ok
+deflate level -1 strategy 2 bits 31: 52323 bytes crc eb9d98cd ok
+deflate level -1 strategy 2 bits 9: 52340 bytes crc ecda42d9 ok
+deflate level -1 strategy 3 bits 15: 50321 bytes crc c05442b4 ok
+deflate level -1 strategy 3 bits -15: 50315 bytes crc 512fcd20 ok
+deflate level -1 strategy 3 bits 31: 50333 bytes crc 0893b006 ok
+deflate level -1 strategy 3 bits 9: 50351 bytes crc 8a321c63 ok
+deflate level -1 strategy 4 bits 15: 30299 bytes crc 001412ab ok
+deflate level -1 strategy 4 bits -15: 30293 bytes crc 8b39355e ok
+deflate level -1 strategy 4 bits 31: 30311 bytes crc fa1c49f2 ok
+deflate level -1 strategy 4 bits 9: 38271 bytes crc 3de2122c ok
+deflate level 0 strategy 0 bits 15: 90128 bytes crc eab148c4 ok
+deflate level 0 strategy 0 bits -15: 90122 bytes crc 43f32376 ok
+deflate level 0 strategy 0 bits 31: 90140 bytes crc eabf1d0f ok
+deflate level 0 strategy 0 bits 9: 90573 bytes crc 79042eb1 ok
+deflate level 0 strategy 1 bits 15: 90128 bytes crc eab148c4 ok
+deflate level 0 strategy 1 bits -15: 90122 bytes crc 43f32376 ok
+deflate level 0 strategy 1 bits 31: 90140 bytes crc eabf1d0f ok
+deflate level 0 strategy 1 bits 9: 90573 bytes crc 79042eb1 ok
+deflate level 0 strategy 2 bits 15: 90128 bytes crc eab148c4 ok
+deflate level 0 strategy 2 bits -15: 90122 bytes crc 43f32376 ok
+deflate level 0 strategy 2 bits 31: 90140 bytes crc eabf1d0f ok
+deflate level 0 strategy 2 bits 9: 90573 bytes crc 79042eb1 ok
+deflate level 0 strategy 3 bits 15: 90128 bytes crc eab148c4 ok
+deflate level 0 strategy 3 bits -15: 90122 bytes crc 43f32376 ok
+deflate level 0 strategy 3 bits 31: 90140 bytes crc eabf1d0f ok
+deflate level 0 strategy 3 bits 9: 90573 bytes crc 79042eb1 ok
+deflate level 0 strategy 4 bits 15: 90128 bytes crc eab148c4 ok
+deflate level 0 strategy 4 bits -15: 90122 bytes crc 43f32376 ok
+deflate level 0 strategy 4 bits 31: 90140 bytes crc eabf1d0f ok
+deflate level 0 strategy 4 bits 9: 90573 bytes crc 79042eb1 ok
+deflate level 1 strategy 0 bits 15: 32904 bytes crc 0f1efae4 ok
+deflate level 1 strategy 0 bits -15: 32898 bytes crc 74e23842 ok
+deflate level 1 strategy 0 bits 31: 32916 bytes crc 206714df ok
+deflate level 1 strategy 0 bits 9: 34238 bytes crc f0faa472 ok
+deflate level 1 strategy 1 bits 15: 32904 bytes crc 0f1efae4 ok
+deflate level 1 strategy 1 bits -15: 32898 bytes crc 74e23842 ok
+deflate level 1 strategy 1 bits 31: 32916 bytes crc 206714df ok
+deflate level 1 strategy 1 bits 9: 34238 bytes crc f0faa472 ok
+deflate level 1 strategy 2 bits 15: 52311 bytes crc 9534c1f9 ok
+deflate level 1 strategy 2 bits -15: 52305 bytes crc b1dc2de8 ok
+deflate level 1 strategy 2 bits 31: 52323 bytes crc eb9d98cd ok
+deflate level 1 strategy 2 bits 9: 52340 bytes crc ecda42d9 ok
+deflate level 1 strategy 3 bits 15: 50321 bytes crc c05442b4 ok
+deflate level 1 strategy 3 bits -15: 50315 bytes crc 512fcd20 ok
+deflate level 1 strategy 3 bits 31: 50333 bytes crc 0893b006 ok
+deflate level 1 strategy 3 bits 9: 50351 bytes crc 8a321c63 ok
+deflate level 1 strategy 4 bits 15: 36647 bytes crc f37b9d35 ok
+deflate level 1 strategy 4 bits -15: 36641 bytes crc 2eb4e84a ok
+deflate level 1 strategy 4 bits 31: 36659 bytes crc 9f7c264f ok
+deflate level 1 strategy 4 bits 9: 41489 bytes crc 7d005cf4 ok
+deflate level 2 strategy 0 bits 15: 32174 bytes crc eafd8523 ok
+deflate level 2 strategy 0 bits -15: 32168 bytes crc 31adf1e5 ok
+deflate level 2 strategy 0 bits 31: 32186 bytes crc 2a108964 ok
+deflate level 2 strategy 0 bits 9: 34237 bytes crc bed20640 ok
+deflate level 2 strategy 1 bits 15: 32174 bytes crc eafd8523 ok
+deflate level 2 strategy 1 bits -15: 32168 bytes crc 31adf1e5 ok
+deflate level 2 strategy 1 bits 31: 32186 bytes crc 2a108964 ok
+deflate level 2 strategy 1 bits 9: 34237 bytes crc bed20640 ok
+deflate level 2 strategy 2 bits 15: 52311 bytes crc 9534c1f9 ok
+deflate level 2 strategy 2 bits -15: 52305 bytes crc b1dc2de8 ok
+deflate level 2 strategy 2 bits 31: 52323 bytes crc eb9d98cd ok
+deflate level 2 strategy 2 bits 9: 52340 bytes crc ecda42d9 ok
+deflate level 2 strategy 3 bits 15: 50321 bytes crc c05442b4 ok
+deflate level 2 strategy 3 bits -15: 50315 bytes crc 512fcd20 ok
+deflate level 2 strategy 3 bits 31: 50333 bytes crc 0893b006 ok
+deflate level 2 strategy 3 bits 9: 50351 bytes crc 8a321c63 ok
+deflate level 2 strategy 4 bits 15: 34697 bytes crc 4ae97ef6 ok
+deflate level 2 strategy 4 bits -15: 34691 bytes crc adf7824a ok
+deflate level 2 strategy 4 bits 31: 34709 bytes crc 5598fe70 ok
+deflate level 2 strategy 4 bits 9: 41245 bytes crc 105e9e3d ok
+deflate level 3 strategy 0 bits 15: 30493 bytes crc 7a7cf362 ok
+deflate level 3 strategy 0 bits -15: 30487 bytes crc be992977 ok
+deflate level 3 strategy 0 bits 31: 30505 bytes crc 2a2169a5 ok
+deflate level 3 strategy 0 bits 9: 34213 bytes crc 506a487a ok
+deflate level 3 strategy 1 bits 15: 30493 bytes crc 7a7cf362 ok
+deflate level 3 strategy 1 bits -15: 30487 bytes crc be992977 ok
+deflate level 3 strategy 1 bits 31: 30505 bytes crc 2a2169a5 ok
+deflate level 3 strategy 1 bits 9: 34213 bytes crc 506a487a ok
+deflate level 3 strategy 2 bits 15: 52311 bytes crc 9534c1f9 ok
+deflate level 3 strategy 2 bits -15: 52305 bytes crc b1dc2de8 ok
+deflate level 3 strategy 2 bits 31: 52323 bytes crc eb9d98cd ok
+deflate level 3 strategy 2 bits 9: 52340 bytes crc ecda42d9 ok
+deflate level 3 strategy 3 bits 15: 50321 bytes crc c05442b4 ok
+deflate level 3 strategy 3 bits -15: 50315 bytes crc 512fcd20 ok
+deflate level 3 strategy 3 bits 31: 50333 bytes crc 0893b006 ok
+deflate level 3 strategy 3 bits 9: 50351 bytes crc 8a321c63 ok
+deflate level 3 strategy 4 bits 15: 32427 bytes crc 3775e218 ok
+deflate level 3 strategy 4 bits -15: 32421 bytes crc 86a11ba2 ok
+deflate level 3 strategy 4 bits 31: 32439 bytes crc 9d5cd4ae ok
+deflate level 3 strategy 4 bits 9: 41103 bytes crc 9d7ae5b7 ok
+deflate level 4 strategy 0 bits 15: 30406 bytes crc 8fee958f ok
+deflate level 4 strategy 0 bits -15: 30400 bytes crc 71e9a6a1 ok
+deflate level 4 strategy 0 bits 31: 30418 bytes crc 5c87b302 ok
+deflate level 4 strategy 0 bits 9: 33023 bytes crc b54b1f4f ok
+deflate level 4 strategy 1 bits 15: 30516 bytes crc 1f4bd43c ok
+deflate level 4 strategy 1 bits -15: 30510 bytes crc 9967c67c ok
+deflate level 4 strategy 1 bits 31: 30528 bytes crc d5a55be2 ok
+deflate level 4 strategy 1 bits 9: 32399 bytes crc 4d90c41f ok
+deflate level 4 strategy 2 bits 15: 52311 bytes crc 9534c1f9 ok
+deflate level 4 strategy 2 bits -15: 52305 bytes crc b1dc2de8 ok
+deflate level 4 strategy 2 bits 31: 52323 bytes crc eb9d98cd ok
+deflate level 4 strategy 2 bits 9: 52340 bytes crc ecda42d9 ok
+deflate level 4 strategy 3 bits 15: 50321 bytes crc c05442b4 ok
+deflate level 4 strategy 3 bits -15: 50315 bytes crc 512fcd20 ok
+deflate level 4 strategy 3 bits 31: 50333 bytes crc 0893b006 ok
+deflate level 4 strategy 3 bits 9: 50351 bytes crc 8a321c63 ok
+deflate level 4 strategy 4 bits 15: 32508 bytes crc e0036cdc ok
+deflate level 4 strategy 4 bits -15: 32502 bytes crc 85a44b68 ok
+deflate level 4 strategy 4 bits 31: 32520 bytes crc b5574693 ok
+deflate level 4 strategy 4 bits 9: 38289 bytes crc e593af63 ok
+deflate level 5 strategy 0 bits 15: 29450 bytes crc 1b87ad3a ok
+deflate level 5 strategy 0 bits -15: 29444 bytes crc 6e011177 ok
+deflate level 5 strategy 0 bits 31: 29462 bytes crc 38bc9a53 ok
+deflate level 5 strategy 0 bits 9: 33016 bytes crc d2214755 ok
+deflate level 5 strategy 1 bits 15: 29499 bytes crc 25870f3b ok
+deflate level 5 strategy 1 bits -15: 29493 bytes crc 9323497b ok
+deflate level 5 strategy 1 bits 31: 29511 bytes crc 0be379d7 ok
+deflate level 5 strategy 1 bits 9: 32394 bytes crc 8ce24342 ok
+deflate level 5 strategy 2 bits 15: 52311 bytes crc 9534c1f9 ok
+deflate level 5 strategy 2 bits -15: 52305 bytes crc b1dc2de8 ok
+deflate level 5 strategy 2 bits 31: 52323 bytes crc eb9d98cd ok
+deflate level 5 strategy 2 bits 9: 52340 bytes crc ecda42d9 ok
+deflate level 5 strategy 3 bits 15: 50321 bytes crc c05442b4 ok
+deflate level 5 strategy 3 bits -15: 50315 bytes crc 512fcd20 ok
+deflate level 5 strategy 3 bits 31: 50333 bytes crc 0893b006 ok
+deflate level 5 strategy 3 bits 9: 50351 bytes crc 8a321c63 ok
+deflate level 5 strategy 4 bits 15: 31410 bytes crc 494a6455 ok
+deflate level 5 strategy 4 bits -15: 31404 bytes crc 45cd0a0c ok
+deflate level 5 strategy 4 bits 31: 31422 bytes crc 152007fa ok
+deflate level 5 strategy 4 bits 9: 38271 bytes crc 3de2122c ok
+deflate level 6 strategy 0 bits 15: 28668 bytes crc 8db89934 ok
+deflate level 6 strategy 0 bits -15: 28662 bytes crc 0610100b ok
+deflate level 6 strategy 0 bits 31: 28680 bytes crc d2bf8f4f ok
+deflate level 6 strategy 0 bits 9: 33016 bytes crc e48b0fe4 ok
+deflate level 6 strategy 1 bits 15: 28672 bytes crc 8ec8585e ok
+deflate level 6 strategy 1 bits -15: 28666 bytes crc 2dff436c ok
+deflate level 6 strategy 1 bits 31: 28684 bytes crc 94aed252 ok
+deflate level 6 strategy 1 bits 9: 32394 bytes crc 5ea78975 ok
+deflate level 6 strategy 2 bits 15: 52311 bytes crc 9534c1f9 ok
+deflate level 6 strategy 2 bits -15: 52305 bytes crc b1dc2de8 ok
+deflate level 6 strategy 2 bits 31: 52323 bytes crc eb9d98cd ok
+deflate level 6 strategy 2 bits 9: 52340 bytes crc ecda42d9 ok
+deflate level 6 strategy 3 bits 15: 50321 bytes crc c05442b4 ok
+deflate level 6 strategy 3 bits -15: 50315 bytes crc 512fcd20 ok
+deflate level 6 strategy 3 bits 31: 50333 bytes crc 0893b006 ok
+deflate level 6 strategy 3 bits 9: 50351 bytes crc 8a321c63 ok
+deflate level 6 strategy 4 bits 15: 30299 bytes crc 001412ab ok
+deflate level 6 strategy 4 bits -15: 30293 bytes crc 8b39355e ok
+deflate level 6 strategy 4 bits 31: 30311 bytes crc fa1c49f2 ok
+deflate level 6 strategy 4 bits 9: 38271 bytes crc 3de2122c ok
+deflate level 7 strategy 0 bits 15: 28395 bytes crc cc46a54f ok
+deflate level 7 strategy 0 bits -15: 28389 bytes crc 33ef5de9 ok
+deflate level 7 strategy 0 bits 31: 28407 bytes crc 1776f6de ok
+deflate level 7 strategy 0 bits 9: 33016 bytes crc 2634eb2a ok
+deflate level 7 strategy 1 bits 15: 28399 bytes crc da3ee636 ok
+deflate level 7 strategy 1 bits -15: 28393 bytes crc 91f249f2 ok
+deflate level 7 strategy 1 bits 31: 28411 bytes crc f004c924 ok
+deflate level 7 strategy 1 bits 9: 32394 bytes crc b4cd3008 ok
+deflate level 7 strategy 2 bits 15: 52311 bytes crc 9534c1f9 ok
+deflate level 7 strategy 2 bits -15: 52305 bytes crc b1dc2de8 ok
+deflate level 7 strategy 2 bits 31: 52323 bytes crc eb9d98cd ok
+deflate level 7 strategy 2 bits 9: 52340 bytes crc ecda42d9 ok
+deflate level 7 strategy 3 bits 15: 50321 bytes crc c05442b4 ok
+deflate level 7 strategy 3 bits -15: 50315 bytes crc 512fcd20 ok
+deflate level 7 strategy 3 bits 31: 50333 bytes crc 0893b006 ok
+deflate level 7 strategy 3 bits 9: 50351 bytes crc 8a321c63 ok
+deflate level 7 strategy 4 bits 15: 29898 bytes crc 243b6762 ok
+deflate level 7 strategy 4 bits -15: 29892 bytes crc ecf163d7 ok
+deflate level 7 strategy 4 bits 31: 29910 bytes crc 05d489d7 ok
+deflate level 7 strategy 4 bits 9: 38271 bytes crc 3de2122c ok
+deflate level 8 strategy 0 bits 15: 28188 bytes crc 045504b6 ok
+deflate level 8 strategy 0 bits -15: 28182 bytes crc aff7850c ok
+deflate level 8 strategy 0 bits 31: 28200 bytes crc 693145a8 ok
+deflate level 8 strategy 0 bits 9: 33016 bytes crc 2634eb2a ok
+deflate level 8 strategy 1 bits 15: 28193 bytes crc 851eb483 ok
+deflate level 8 strategy 1 bits -15: 28187 bytes crc 18da1a72 ok
+deflate level 8 strategy 1 bits 31: 28205 bytes crc edd6978e ok
+deflate level 8 strategy 1 bits 9: 32394 bytes crc b4cd3008 ok
+deflate level 8 strategy 2 bits 15: 52311 bytes crc 9534c1f9 ok
+deflate level 8 strategy 2 bits -15: 52305 bytes crc b1dc2de8 ok
+deflate level 8 strategy 2 bits 31: 52323 bytes crc eb9d98cd ok
+deflate level 8 strategy 2 bits 9: 52340 bytes crc ecda42d9 ok
+deflate level 8 strategy 3 bits 15: 50321 bytes crc c05442b4 ok
+deflate level 8 strategy 3 bits -15: 50315 bytes crc 512fcd20 ok
+deflate level 8 strategy 3 bits 31: 50333 bytes crc 0893b006 ok
+deflate level 8 strategy 3 bits 9: 50351 bytes crc 8a321c63 ok
+deflate level 8 strategy 4 bits 15: 29655 bytes crc 2780179d ok
+deflate level 8 strategy 4 bits -15: 29649 bytes crc 64570083 ok
+deflate level 8 strategy 4 bits 31: 29667 bytes crc 924eb3cf ok
+deflate level 8 strategy 4 bits 9: 38271 bytes crc 3de2122c ok
+deflate level 9 strategy 0 bits 15: 28188 bytes crc 045504b6 ok
+deflate level 9 strategy 0 bits -15: 28182 bytes crc aff7850c ok
+deflate level 9 strategy 0 bits 31: 28200 bytes crc f74410e7 ok
+deflate level 9 strategy 0 bits 9: 33016 bytes crc 2634eb2a ok
+deflate level 9 strategy 1 bits 15: 28193 bytes crc 851eb483 ok
+deflate level 9 strategy 1 bits -15: 28187 bytes crc 18da1a72 ok
+deflate level 9 strategy 1 bits 31: 28205 bytes crc 765eaaa9 ok
+deflate level 9 strategy 1 bits 9: 32394 bytes crc b4cd3008 ok
+deflate level 9 strategy 2 bits 15: 52311 bytes crc 9534c1f9 ok
+deflate level 9 strategy 2 bits -15: 52305 bytes crc b1dc2de8 ok
+deflate level 9 strategy 2 bits 31: 52323 bytes crc e983c020 ok
+deflate level 9 strategy 2 bits 9: 52340 bytes crc ecda42d9 ok
+deflate level 9 strategy 3 bits 15: 50321 bytes crc c05442b4 ok
+deflate level 9 strategy 3 bits -15: 50315 bytes crc 512fcd20 ok
+deflate level 9 strategy 3 bits 31: 50333 bytes crc 77cc46bb ok
+deflate level 9 strategy 3 bits 9: 50351 bytes crc 8a321c63 ok
+deflate level 9 strategy 4 bits 15: 29655 bytes crc 2780179d ok
+deflate level 9 strategy 4 bits -15: 29649 bytes crc 64570083 ok
+deflate level 9 strategy 4 bits 31: 29667 bytes crc 22e29407 ok
+deflate level 9 strategy 4 bits 9: 38271 bytes crc 3de2122c ok
+deflate memLevel 1: 28393 bytes crc 8d6abeb5
+deflate memLevel 2: 27698 bytes crc db173750
+deflate memLevel 3: 27287 bytes crc 56ea69f1
+deflate memLevel 4: 27167 bytes crc 21530751
+deflate memLevel 5: 27237 bytes crc 6e632dc5
+deflate memLevel 6: 27351 bytes crc 833fc6b2
+deflate memLevel 7: 27878 bytes crc 11736e68
+deflate memLevel 8: 28668 bytes crc 8db89934
+deflate memLevel 9: 28944 bytes crc b0d82403
+flushes+dictionary+params: ret 1 4823 bytes crc 6a938481 dictid f760135c
+inflate with dictionary: need 1 ret 1 ok
+gzip header: ret 1 10010 bytes crc 4a33a237 bound 74159
+gzip header read: ret 1 text 1 time 1700000000 os 3 name check.txt comment zlib-curtail hcrc 1 done 1
+compress2 0 28188 bytes crc 045504b6 uncompress 0 ok bound 90152
+uncompress2 truncated: -3 consumed 28178
+inflate bad data: -3 invalid block type
+deflateInit2 bad level: -2
+zError: data error / buffer error / incompatible version
+gzwrite: tell 155683 close 0
+gz file: 62091 bytes crc 84a42331
+gzgets: zlib-curtail check 42
+gzgets: second line
+gzgetc x gzread 1 90112 ok
+gzseek 90247 gztell 90247 gzeof 0
+gzrewind read 10: zlib-curta direct 0 close 0
+gzbuffer 64 total 155683 error  (0) close 0
+gzwrite NULL 2^31: 0 error requested length does not fit in int (-3) close 0
+gzread NULL 2^31: -1 error request does not fit in an int (-2) close 0

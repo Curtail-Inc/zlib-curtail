@@ -1,0 +1,16 @@
+[package]
+name = "zlib-curtail"
+version = "0.5.0"
+edition.workspace = true
+authors.workspace = true
+repository.workspace = true
+rust-version = "1.88"
+description = "zlib-compatible compression in safe Rust: deflate, zlib and gzip streams, crc32 and adler32"
+license.workspace = true
+readme = "README.md"
+keywords = ["zlib", "deflate", "gzip", "compression", "inflate"]
+categories = ["compression"]
+publish = false
+
+[dependencies]
+zcore = { package = "zlib-curtail-core", version = "0.5.0", path = "../core" }

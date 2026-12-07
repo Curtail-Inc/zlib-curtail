@@ -1,0 +1,6 @@
+zlib-curtail is written and maintained by Curtail, Inc., the copyright holder (see LICENSE).
+
+It reproduces the behavior of zlib, by Jean-loup Gailly and Mark Adler, whose design and
+documentation it builds on. zlib-curtail contains none of zlib's implementation (its .c files). It ships
+zlib 1.3.1's public headers (include/zlib.h, include/zconf.h) and symbol version script (zlib.map)
+under zlib's license (see LICENSE).

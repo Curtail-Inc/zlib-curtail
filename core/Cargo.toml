@@ -1,0 +1,12 @@
+[package]
+name = "zlib-curtail-core"
+version = "0.5.0"
+edition.workspace = true
+authors.workspace = true
+repository.workspace = true
+rust-version = "1.88"
+description = "The zlib-curtail engine: zlib 1.3.1's algorithms in safe Rust, with no C types"
+license.workspace = true
+publish = false
+
+[dependencies]
