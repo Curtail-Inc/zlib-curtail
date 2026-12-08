@@ -4,6 +4,26 @@ All notable changes to zlib-curtail are listed here. The Rust crates (`zlib-curt
 semantic versioning from 0.5.0. The C library keeps the version of the zlib release whose interface
 and behavior it reproduces: 1.3.1.
 
+## Rust crates 0.5.1, C library 1.3.1 (2026-12-07)
+
+Six more zlib 1.3.1 bugs that zlib 1.4 fixed now behave as in 1.4, as the release rule says. Each is
+listed in [docs/DIFFERENCES.md](docs/DIFFERENCES.md).
+
+- `deflateSetDictionary` refuses a raw stream that has taken in input not yet compressed.
+- A raw deflate stream that exactly fills the output on `Z_FINISH` returns `Z_STREAM_END`.
+- `deflateBound` counts the wrapper after the trailer is written, allows for a gzip wrapper without a
+  stream, and, with `compressBound`, stops at the largest value instead of wrapping around.
+- `uncompress` and `uncompress2` report an incomplete stream as `Z_DATA_ERROR` and a full `dest` as
+  `Z_BUF_ERROR`, including when `*destLen` is 0.
+- `gzdopen` refuses every negative descriptor.
+
+`compress`, `compress2`, `uncompress` and `uncompress2` return `Z_STREAM_ERROR` for a `NULL` `destLen`
+or `sourceLen` pointer, where zlib 1.3.1 and 1.4 crash.
+
+The 1.3.1 behaviour zlib-curtail keeps is now only where zlib 1.4 added a feature: empty gzip members
+after `gzflush(file, Z_FINISH)`, and the `e` mode in `gzdopen`. `adler32_combine` is no longer listed
+there, since zlib 1.4 didn't change it.
+
 ## Rust crates 0.5.0, C library 1.3.1 (2026-12-07)
 
 The first release: zlib 1.3.1 in Rust.

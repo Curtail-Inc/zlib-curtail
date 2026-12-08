@@ -29,7 +29,7 @@ repository = "https://github.com/Curtail-Inc/zlib-curtail"
 
 [dependencies]
 libc = "0.2"
-zcore = { package = "zlib-curtail-core", version = "0.5.0", path = "core" }
+zcore = { package = "zlib-curtail-core", version = "0.5.1", path = "core" }
 
 [build-dependencies]
 bindgen = "0.72"

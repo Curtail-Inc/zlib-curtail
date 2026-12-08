@@ -198,10 +198,10 @@ deliberate difference from zlib 1.3.1 is listed, with its reason, in
 [docs/DIFFERENCES.md](docs/DIFFERENCES.md).
 
 ReFactor TRust's behavioural differencing found three bugs in zlib 1.3.1 during the port, and its
-contract checks caught two more. zlib-curtail has none of the eleven zlib 1.3.1 bugs we know of. We also
-found another way to reach CVE-2026-85091 in zlib 1.3.1 and, independently of an earlier report, a
-signed overflow in zlib 1.4's `gzseek`. We posted both to the zlib project before publishing:
-[zlib-bugs/](zlib-bugs/) has the programs that reproduce them and links to the posts.
+contract checks caught two more. zlib-curtail has none of the eleven zlib 1.3.1 bugs the port work
+identified. We also found another way to reach CVE-2026-85091 in zlib 1.3.1 and, independently of an
+earlier report, a signed overflow in zlib 1.4's `gzseek`. We posted both to the zlib project before
+publishing: [zlib-bugs/](zlib-bugs/) has the programs that reproduce them and links to the posts.
 
 ## Credits
 

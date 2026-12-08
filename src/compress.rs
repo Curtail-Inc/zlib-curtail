@@ -10,9 +10,12 @@ const Z_STREAM_ERROR: c_int = -2;
 
 exports! {
     pub unsafe extern "C" fn compress2(dest: *mut u8, dest_len: *mut uLong, source: *const u8, source_len: uLong, level: c_int) -> c_int {
-        // SAFETY: `dest_len` points to the size of `dest`, which is valid for that many bytes; `source` is
-        // valid for `source_len` bytes (zlib.h).
+        // SAFETY: `dest_len`, when not NULL, points to the size of `dest`, which is valid for that many
+        // bytes; `source` is valid for `source_len` bytes (zlib.h).
         unsafe {
+            if dest_len.is_null() {
+                return Z_STREAM_ERROR;
+            }
             let left = *dest_len as usize;
             *dest_len = 0;
             // zlib's deflate() refuses a NULL next_out, or a NULL next_in with input to read.
@@ -35,12 +38,15 @@ exports! {
     }
 
     pub unsafe extern "C" fn uncompress2(dest: *mut u8, dest_len: *mut uLong, source: *const u8, source_len: *mut uLong) -> c_int {
-        // SAFETY: `dest_len` and `source_len` point to the sizes of `dest` and `source`, valid for that
-        // many bytes (zlib.h).
+        // SAFETY: `dest_len` and `source_len`, when not NULL, point to the sizes of `dest` and `source`,
+        // valid for that many bytes (zlib.h).
         unsafe {
+            if dest_len.is_null() || source_len.is_null() {
+                return Z_STREAM_ERROR;
+            }
             let left = *dest_len as usize;
-            // zlib's inflate() refuses a NULL next_out (a zero destLen uses zlib's own byte instead), or a
-            // NULL next_in with input to read, before it uses any input.
+            // zlib's inflate() refuses a NULL next_out with room in it, or a NULL next_in with input to
+            // read, before it uses any input. A NULL dest with a zero destLen is never written.
             if (dest.is_null() && left != 0) || (source.is_null() && *source_len != 0) {
                 if left != 0 {
                     *dest_len = 0;

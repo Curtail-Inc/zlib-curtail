@@ -479,17 +479,57 @@ fn one_call_functions_refuse_null_buffers_as_zlib_does() {
             uncompress(back.as_mut_ptr(), &mut n, ptr::null(), 10),
             Z_STREAM_ERROR
         );
-        // A zero destLen uses zlib's own byte, so a NULL dest is fine there; empty input is a NULL source's.
+        // A NULL dest is fine with a zero destLen, and a NULL source with no input. A valid stream with
+        // output needs more room, and stops at its first byte of output (zlib 1.4 gives these values).
         let (mut n, mut sl) = (0, clen);
         assert_eq!(
-            uncompress2(ptr::null_mut(), &mut n, comp.as_ptr(), &mut sl),
-            Z_DATA_ERROR
+            (
+                uncompress2(ptr::null_mut(), &mut n, comp.as_ptr(), &mut sl),
+                n,
+                sl
+            ),
+            (Z_BUF_ERROR, 0, 4)
         );
         let mut n = 100;
         assert_eq!(
             uncompress(back.as_mut_ptr(), &mut n, ptr::null(), 0),
             Z_DATA_ERROR
         );
+    }
+}
+
+#[test]
+fn one_call_functions_refuse_null_length_pointers() {
+    // zlib 1.3.1 and 1.4 read through a NULL destLen or sourceLen and crash; these refuse the call.
+    // SAFETY: every non-NULL pointer is a live buffer of the length given with it.
+    unsafe {
+        let data = b"some data to compress";
+        let mut comp = [0u8; 100];
+        let mut back = [0u8; 100];
+        assert_eq!(
+            compress(comp.as_mut_ptr(), ptr::null_mut(), data.as_ptr(), 21),
+            Z_STREAM_ERROR
+        );
+        assert_eq!(
+            compress2(comp.as_mut_ptr(), ptr::null_mut(), data.as_ptr(), 21, 6),
+            Z_STREAM_ERROR
+        );
+        assert_eq!(
+            uncompress(back.as_mut_ptr(), ptr::null_mut(), comp.as_ptr(), 10),
+            Z_STREAM_ERROR
+        );
+        let mut sl = 10;
+        assert_eq!(
+            uncompress2(back.as_mut_ptr(), ptr::null_mut(), comp.as_ptr(), &mut sl),
+            Z_STREAM_ERROR
+        );
+        assert_eq!(sl, 10);
+        let mut n = 100;
+        assert_eq!(
+            uncompress2(back.as_mut_ptr(), &mut n, comp.as_ptr(), ptr::null_mut()),
+            Z_STREAM_ERROR
+        );
+        assert_eq!(n, 100);
     }
 }
 
@@ -970,4 +1010,16 @@ fn deflate_set_header_is_refused_once_the_gzip_trailer_is_written() {
     assert_eq!(deflateReset(st(&mut s)), Z_OK);
     assert_eq!(deflateSetHeader(st(&mut s), hd(&mut h)), Z_OK);
     assert_eq!(deflateEnd(st(&mut s)), Z_OK);
+}
+
+/// gzdopen refuses any negative descriptor, as zlib 1.4 does. Before, a write mode with -2 opened a
+/// file named "<fd:-2>" in the current directory, which this test removes if it appears.
+#[test]
+fn gzdopen_refuses_negative_descriptors() {
+    for fd in [-1, -2, -7] {
+        // SAFETY: a NUL-terminated mode.
+        let file = crate::gz::gzdopen(fd, unsafe { CStrArg::new(c"wb".as_ptr()) });
+        let created = std::fs::remove_file(format!("<fd:{fd}>")).is_ok();
+        assert!(file.is_null() && !created, "gzdopen({fd})");
+    }
 }

@@ -231,11 +231,11 @@ checksum = "f0805222e57f7521d6a62e36fa9163bc891acd422f971defe97d64e70d0a4fe5"
 
 [[package]]
 name = "zlib-curtail"
-version = "0.5.0"
+version = "0.5.1"
 dependencies = [
  "zlib-curtail-core",
 ]
 
 [[package]]
 name = "zlib-curtail-core"
-version = "0.5.0"
+version = "0.5.1"

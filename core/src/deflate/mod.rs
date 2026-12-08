@@ -247,30 +247,31 @@ pub struct Deflate<A: Alloc> {
     matches: u8,
 }
 
-/// The default `deflateBound`, for a stream it can't read: the larger bound plus a zlib wrapper.
-/// The length-dependent part of zlib's bounds: `len` plus its shifts by 12, 14 and 25.
+/// The length-dependent part of zlib's bounds: `len` plus its shifts by 12, 14 and 25. Every bound
+/// stops at `u64::MAX` rather than wrap, as zlib 1.4's do.
 pub(crate) fn bound_terms(len: u64) -> u64 {
-    len.wrapping_add(len >> 12)
-        .wrapping_add(len >> 14)
-        .wrapping_add(len >> 25)
+    len.saturating_add(len >> 12)
+        .saturating_add(len >> 14)
+        .saturating_add(len >> 25)
 }
 
+/// The default `deflateBound`, for a stream it can't read: the larger bound plus a gzip wrapper.
 pub fn bound_without_state(source_len: u64) -> u64 {
     let (fixed, stored) = worst_cases(source_len);
-    fixed.max(stored).wrapping_add(6)
+    fixed.max(stored).saturating_add(18)
 }
 
 fn worst_cases(n: u64) -> (u64, u64) {
     let fixed = n
-        .wrapping_add(n >> 3)
-        .wrapping_add(n >> 8)
-        .wrapping_add(n >> 9)
-        .wrapping_add(4);
+        .saturating_add(n >> 3)
+        .saturating_add(n >> 8)
+        .saturating_add(n >> 9)
+        .saturating_add(4);
     let stored = n
-        .wrapping_add(n >> 5)
-        .wrapping_add(n >> 7)
-        .wrapping_add(n >> 11)
-        .wrapping_add(7);
+        .saturating_add(n >> 5)
+        .saturating_add(n >> 7)
+        .saturating_add(n >> 11)
+        .saturating_add(7);
     (fixed, stored)
 }
 
@@ -471,7 +472,10 @@ impl<A: Alloc> Deflate<A> {
             self.wrap == Wrap::Zlib && !self.trailer_done,
             self.wrap == Wrap::Gzip && !self.trailer_done,
         );
-        if gzip || (zlib && self.status != Status::Init) || self.lz.lookahead != 0 {
+        // A raw stream refuses, too, while input it took in is in the window but not yet in a block.
+        let raw_pending =
+            self.wrap == Wrap::Raw && self.lz.strstart as isize != self.lz.block_start;
+        if gzip || (zlib && self.status != Status::Init) || self.lz.lookahead != 0 || raw_pending {
             return Ret::StreamError;
         }
         if zlib {
@@ -518,10 +522,10 @@ impl<A: Alloc> Deflate<A> {
     /// deflateBound.
     pub fn bound(&self, source_len: u64, head: Option<&dyn GzHeader>) -> u64 {
         let (fixed, stored) = worst_cases(source_len);
-        let wraplen: u64 = match (self.wrap, self.trailer_done) {
-            (Wrap::Raw, _) => 0,
-            (Wrap::Zlib, false) => 6 + if self.lz.strstart != 0 { 4 } else { 0 },
-            (Wrap::Gzip, false) => {
+        let wraplen: u64 = match self.wrap {
+            Wrap::Raw => 0,
+            Wrap::Zlib => 6 + if self.lz.strstart != 0 { 4 } else { 0 },
+            Wrap::Gzip => {
                 let mut n = 18u64;
                 if let Some(h) = head {
                     if h.extra().is_some() {
@@ -536,7 +540,6 @@ impl<A: Alloc> Deflate<A> {
                 }
                 n
             }
-            _ => 6,
         };
         if self.lz.w_bits != 15 || self.lz.hash_bits() != 15 {
             let b = if self.lz.w_bits <= self.lz.hash_bits() && self.level != 0 {
@@ -544,11 +547,11 @@ impl<A: Alloc> Deflate<A> {
             } else {
                 stored
             };
-            return b.wrapping_add(wraplen);
+            return b.saturating_add(wraplen);
         }
         bound_terms(source_len)
-            .wrapping_add(13 - 6)
-            .wrapping_add(wraplen)
+            .saturating_add(13 - 6)
+            .saturating_add(wraplen)
     }
 
     /// deflateParams. A change of strategy, or of level to one that compresses differently, first
@@ -1373,18 +1376,105 @@ mod tests {
 
     #[test]
     fn bound_after_the_trailer() {
-        // Once the zlib trailer is written, the bound counts no header and a fixed 6 for the wrapper.
-        let (mut d, mut f) = stream(6, 8);
+        // Once the trailer is written, the bound still counts the stream's own wrapper, as zlib 1.4
+        // gives it: 1017 for zlib (with a dictionary id, since data went in), 1025 for gzip, 1007 raw.
+        for (w_bits, bound) in [(15, 1017), (31, 1025), (-15, 1007)] {
+            let mut f = Fields::default();
+            let config = Config::new(6, 8, w_bits, 8, 0).unwrap();
+            let mut d = Deflate::new(Heap, config, &mut f).unwrap();
+            let mut out = vec![0u8; 100];
+            let mut io = Io::new(b"abc", &mut out);
+            assert_eq!(
+                d.deflate(&mut io, &mut f, Flush::Finish, None),
+                Ret::StreamEnd
+            );
+            assert_eq!(d.bound(1000, None), bound, "windowBits {w_bits}");
+        }
+    }
+
+    #[test]
+    fn bound_without_a_stream_allows_a_gzip_wrapper() {
+        // zlib 1.4's deflateBound(Z_NULL, n): the larger worst case plus 18.
+        assert_eq!(bound_without_state(1000), 1151);
+        assert_eq!(bound_without_state(0), 25);
+    }
+
+    #[test]
+    fn bounds_saturate_instead_of_wrapping() {
+        // zlib 1.4's values: a bound that would pass the largest length is the largest length.
+        let max = u64::MAX;
+        let w12 = || {
+            let mut f = Fields::default();
+            Deflate::new(Heap, Config::new(6, 8, 12, 8, 0).unwrap(), &mut f).unwrap()
+        };
+        let (default, _) = stream(6, 8);
+        // (length, compressBound, deflateBound without a stream, with defaults, with windowBits 12)
+        let cases = [
+            (max, max, max, max, max),
+            (max - 20, max, max, max, max),
+            (
+                16_397_105_843_297_379_208,
+                16_402_110_331_555_181_005,
+                max,
+                16_402_110_331_555_181_005,
+                max,
+            ),
+            (
+                1 << 40,
+                1_099_847_204_877,
+                1_243_393_032_214,
+                1_099_847_204_877,
+                1_243_393_032_202,
+            ),
+        ];
+        for (n, compress, stateless, defaults, small_window) in cases {
+            assert_eq!(crate::oneshot::compress_bound(n), compress, "{n}");
+            assert_eq!(bound_without_state(n), stateless, "{n}");
+            assert_eq!(default.bound(n, None), defaults, "{n}");
+            assert_eq!(w12().bound(n, None), small_window, "{n}");
+        }
+    }
+
+    #[test]
+    fn raw_deflate_that_exactly_fills_the_output_ends_the_stream() {
+        // A raw stream whose last block just fits returns Z_STREAM_END, as zlib.h promises (zlib 1.4).
+        for level in [1, 3, 6, 9] {
+            for n in [0, 7, 700, 2999] {
+                let data = noise(n);
+                let config = || Config::new(level, 8, -15, 8, 0).unwrap();
+                let mut f = Fields::default();
+                let mut d = Deflate::new(Heap, config(), &mut f).unwrap();
+                let mut out = vec![0u8; n + 100];
+                let mut io = Io::new(&data, &mut out);
+                assert_eq!(
+                    d.deflate(&mut io, &mut f, Flush::Finish, None),
+                    Ret::StreamEnd
+                );
+                let size = io.produced;
+                let mut f = Fields::default();
+                let mut d = Deflate::new(Heap, config(), &mut f).unwrap();
+                let mut exact = vec![0u8; size];
+                let mut io = Io::new(&data, &mut exact);
+                assert_eq!(
+                    d.deflate(&mut io, &mut f, Flush::Finish, None),
+                    Ret::StreamEnd,
+                    "level {level}, {n} bytes"
+                );
+                assert_eq!(exact, out[..size]);
+            }
+        }
+    }
+
+    #[test]
+    fn raw_set_dictionary_is_refused_once_input_is_in_the_window() {
+        // zlib 1.4 refuses the call while data not yet in a block is in the window, which a raw
+        // stream at level 0 holds without a lookahead. With nothing taken in yet, it is accepted.
+        let mut f = Fields::default();
+        let mut d = Deflate::new(Heap, Config::new(0, 8, -15, 8, 0).unwrap(), &mut f).unwrap();
+        assert_eq!(d.set_dictionary(b"dictionary", &mut f), Ret::Ok);
         let mut out = vec![0u8; 100];
-        let mut io = Io::new(b"abc", &mut out);
-        assert_eq!(
-            d.deflate(&mut io, &mut f, Flush::Finish, None),
-            Ret::StreamEnd
-        );
-        let n = 1000u64;
-        assert_eq!(
-            d.bound(n, None),
-            n + (n >> 12) + (n >> 14) + (n >> 25) + 7 + 6
-        );
+        let mut io = Io::new(b"0123456789", &mut out);
+        assert_eq!(d.deflate(&mut io, &mut f, Flush::None, None), Ret::Ok);
+        assert_eq!(d.set_dictionary(b"dictionary", &mut f), Ret::StreamError);
     }
 }

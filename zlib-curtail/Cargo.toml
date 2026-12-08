@@ -1,6 +1,6 @@
 [package]
 name = "zlib-curtail"
-version = "0.5.0"
+version = "0.5.1"
 edition.workspace = true
 authors.workspace = true
 repository.workspace = true
@@ -13,4 +13,4 @@ categories = ["compression"]
 publish = false
 
 [dependencies]
-zcore = { package = "zlib-curtail-core", version = "0.5.0", path = "../core" }
+zcore = { package = "zlib-curtail-core", version = "0.5.1", path = "../core" }

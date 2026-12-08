@@ -54,6 +54,7 @@ behaviour here, because there isn't any: it crashes, or what it does depends on 
 | `inflateBack` with a `NULL` `in` or `out` function | Crashes | `Z_STREAM_ERROR` |
 | `inflateBack` on a stream set up by `inflateInit` instead of `inflateBackInit` | Undefined: uses that stream's state as if `inflateBackInit` had set it up | `Z_STREAM_ERROR` |
 | `adler32` or `adler32_z` with a `NULL` buffer and a length of 1 | Crashes | Returns 1, as for any `NULL` buffer |
+| `compress`, `compress2`, `uncompress` or `uncompress2` with a `NULL` `destLen`, or `uncompress2` with a `NULL` `sourceLen` | Crashes (zlib 1.4 too) | `Z_STREAM_ERROR` |
 
 ## zlib 1.3.1 bugs that zlib 1.4 fixed
 
@@ -75,11 +76,25 @@ count, a result lost or left stale, a call that never returns, or a state that w
   `Z_STREAM_END` (upstream zlib pull request 1401, still open). The output after a reset that
   dropped input is that pull request's. With no input dropped it is byte for byte zlib 1.4's.
 - `deflateReset` and `deflateResetKeep` return the gzip header to the default, as zlib.h says.
+- `deflateSetDictionary` on a raw stream that has taken in input not yet compressed returns
+  `Z_STREAM_ERROR`, as zlib.h promises. In 1.3.1 it returned `Z_OK` and could drop that input.
+- A raw deflate stream whose output exactly fills the buffer on `Z_FINISH` returns `Z_STREAM_END`, as
+  zlib.h promises. In 1.3.1 it returned `Z_OK`, and the next call returned `Z_STREAM_END`.
+- `deflateBound` still counts the stream's wrapper after the trailer is written: 1.3.1 counted 6 bytes
+  for any wrapper there, too few for gzip. Without a stream it allows 18 bytes for the wrapper, as for
+  gzip, instead of 6.
+- `deflateBound` and `compressBound` stop at the largest `uLong` instead of wrapping around to a small
+  value for lengths near it.
 - A failed `deflateCopy` or `inflateCopy` leaves the destination's `state` `NULL`, so ending it is
   safe.
 - `crc32_combine`, `crc32_combine64` and `crc32_combine_gen` with a negative length, and
   `crc32_combine_op` with an operator of 0, return 0 instead of never returning.
 - Memory is freed with the stream's `zfree` and `opaque` as they are at the call that frees it.
+- `uncompress` and `uncompress2` report `Z_DATA_ERROR` when the stream stops with all of the input used,
+  so it is incomplete, and `Z_BUF_ERROR` when it stops with input left, so `dest` is too small. 1.3.1
+  reported `Z_BUF_ERROR` for an incomplete stream that had filled `dest`, and `Z_DATA_ERROR` for a valid
+  stream with output when `*destLen` was 0. With `*destLen` 0, the input used ends at the first byte
+  of output.
 
 **gz functions**
 
@@ -104,6 +119,8 @@ count, a result lost or left stale, a call that never returns, or a state that w
   first seek's skip there (upstream zlib pull request 1407, still open).
 - `gzdirect` on a file with a pending seek applies the seek instead of discarding it.
 - `gzgets` with a length of 1 returns an empty string instead of `NULL`.
+- `gzdopen` with any negative descriptor returns `NULL`. In 1.3.1 a descriptor below -1 opened (and for
+  writing, created) a file named `<fd:N>`.
 
 ## zlib 1.3.1 behaviour zlib-curtail keeps
 
@@ -111,19 +128,12 @@ Later zlib releases changed these too, but programs may depend on 1.3.1's behavi
 reads or writes memory it shouldn't. If you need a later zlib's behaviour, check for it in your
 program.
 
-- `deflateBound` and `compressBound` return zlib 1.3.1's values.
-- A raw deflate stream whose output exactly fills the buffer on the first `Z_FINISH` returns `Z_OK`;
-  the next `Z_FINISH` returns `Z_STREAM_END`.
 - A flush with nothing written since a `gzflush(file, Z_FINISH)` starts no new gzip member (unless the
   finish stalled: see the non-blocking bullets above). zlib 1.4 starts one for any flush: `gzclose` or a
   second `Z_FINISH` adds an empty member, and `Z_SYNC_FLUSH`, `Z_FULL_FLUSH` or `Z_PARTIAL_FLUSH`
   starts a member with an empty flush block, so the data written next has different bytes.
-- `uncompress` and `uncompress2` with `*destLen` 0 report `Z_DATA_ERROR`.
-- `deflateSetDictionary` on a raw stream that already has input can drop that input.
-- `adler32_combine` with a negative length returns `0xffffffff`.
-- `gzdopen` with a negative descriptor other than -1 opens (and for writing, creates) a file named
-  `<fd:N>`.
-- The `e` mode (close on exec) has no effect in `gzdopen`, because the descriptor is the caller's.
+- The `e` mode (close on exec) has no effect in `gzdopen`, because the descriptor is the caller's. zlib
+  1.4 sets close-on-exec on it.
 
 ## Other differences
 

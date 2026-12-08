@@ -3,7 +3,7 @@
 //! the input runs out or a flush is due, and says where it left off.
 
 use super::lz::{MAX_MATCH, MIN_LOOKAHEAD, MIN_MATCH, take_input};
-use super::{Block, Deflate, Strategy, trees};
+use super::{Block, Deflate, Strategy, Wrap, trees};
 use crate::alloc::Alloc;
 use crate::stream::{Fields, Flush, Io};
 
@@ -47,7 +47,9 @@ impl<A: Alloc> Deflate<A> {
     /// so far if it has symbols.
     fn finish(&mut self, io: &mut Io, f: &mut Fields, flush: Flush) -> Block {
         if flush == Flush::Finish {
-            return if self.flush_block(io, f, true) {
+            // Out of room, the stream is still unfinished if output or a trailer remains to be written.
+            let full = self.flush_block(io, f, true);
+            return if full && (!self.pending.is_empty() || self.wrap != Wrap::Raw) {
                 Block::FinishStarted
             } else {
                 Block::FinishDone

@@ -51,7 +51,7 @@ fn compress_in_windows(dest: &mut [u8], src: &[u8], level: i32, window: usize) -
 
 /// zlib's compressBound.
 pub fn compress_bound(len: u64) -> u64 {
-    crate::deflate::bound_terms(len).wrapping_add(13)
+    crate::deflate::bound_terms(len).saturating_add(13)
 }
 
 /// What uncompress2 reports.
@@ -64,16 +64,13 @@ pub struct Uncompressed {
     pub used: usize,
 }
 
-/// Decompress the zlib stream in `src` into `dest`. An empty `dest` still tells a complete stream
-/// with no output from one that has some (zlib decompresses into a byte of its own).
+/// Decompress the zlib stream in `src` into `dest`. A stream that stops with all of `src` used is
+/// incomplete; one that stops with input left needs more room in `dest`.
 pub fn uncompress(dest: &mut [u8], src: &[u8]) -> Uncompressed {
     let mut f = Fields::default();
     // Inflate::new only refuses a bad windowBits; the window is allocated, and a failure reported, by inflate.
     let mut inf = Inflate::new(Heap, 15, &mut f).expect("zlib with a 32 KiB window");
-    let mut scratch = [0u8; 1];
-    let probing = dest.is_empty();
-    let out: &mut [u8] = if probing { &mut scratch } else { dest };
-    let mut io = Io::new(src, out);
+    let mut io = Io::new(src, dest);
     let ret = loop {
         match inf.inflate(&mut io, &mut f, Flush::None, None) {
             Ret::Ok => continue,
@@ -81,17 +78,15 @@ pub fn uncompress(dest: &mut [u8], src: &[u8]) -> Uncompressed {
         }
     };
     let used = io.consumed;
-    // Room left (or, probing, output that didn't fit): the stream was cut short.
-    let room = io.avail_out() != 0 || (probing && f.total_out != 0 && ret == Ret::BufError);
     let ret = match ret {
         Ret::StreamEnd => Ret::Ok,
         Ret::NeedDict => Ret::DataError,
-        Ret::BufError if room => Ret::DataError,
+        Ret::BufError if used == src.len() => Ret::DataError,
         r => r,
     };
     Uncompressed {
         ret,
-        written: if probing { 0 } else { f.total_out as usize },
+        written: f.total_out as usize,
         used,
     }
 }
@@ -101,8 +96,9 @@ mod tests {
     use super::*;
 
     /// uncompress2's 4 GiB windows, which the C coverage gate excludes as impractical (uncompr.c 59, 63):
-    /// the expected results come from zlib 1.3.1 built with the window at 700 bytes. The port
-    /// inflates in one pass, and must give the same result, length and input used as zlib in windows.
+    /// the expected results come from zlib 1.3.1 built with the window at 700 bytes, and match zlib 1.4's
+    /// except for an empty dest, where 1.4 reports a valid stream that has output as Z_BUF_ERROR. The
+    /// port inflates in one pass, and must give the same result, length and input used as zlib in windows.
     #[test]
     fn uncompress_gives_what_zlib_gives_in_windows() {
         let mut x: u64 = 7;
@@ -123,7 +119,7 @@ mod tests {
             (700, zl, Ret::BufError, 700, 498),
             (50_000, zl - 10, Ret::DataError, 49_987, 23_700),
             (50_000, 1400, Ret::DataError, 2261, 1400),
-            (0, zl, Ret::DataError, 0, 35),
+            (0, zl, Ret::BufError, 0, 35),
             (0, 5, Ret::DataError, 0, 5),
         ];
         for (dest, src, ret, written, used) in cases {
@@ -154,9 +150,28 @@ mod tests {
         assert_eq!(back, data);
         // Too small an output, a cut stream, a probe of an empty dest.
         assert_eq!(uncompress(&mut back[..10], z).ret, Ret::BufError);
-        assert_eq!(uncompress(&mut back, &z[..n - 1]).ret, Ret::BufError); // output complete, trailer cut
+        // Output complete, trailer cut: the input ran out, so the stream is incomplete (zlib 1.4).
+        assert_eq!(
+            uncompress(&mut back, &z[..n - 1]),
+            Uncompressed {
+                ret: Ret::DataError,
+                written: data.len(),
+                used: n - 1
+            }
+        );
         assert_eq!(uncompress(&mut back, &z[..n / 2]).ret, Ret::DataError);
-        assert_eq!(uncompress(&mut [], z).ret, Ret::DataError);
+        // An empty dest: inflate stops at the first byte of output, before the end of the input, so the
+        // stream needs more room (zlib 1.4 gives these for the same calls).
+        for src in [z, &z[..5]] {
+            assert_eq!(
+                uncompress(&mut [], src),
+                Uncompressed {
+                    ret: Ret::BufError,
+                    written: 0,
+                    used: 4
+                }
+            );
+        }
         assert_eq!(compress(&mut [0u8; 4], &data, 6).0, Ret::BufError);
         assert_eq!(compress(&mut [0u8; 4], &data, 10).0, Ret::StreamError);
         let (_, n) = compress(&mut z.to_vec(), &[], 6);

@@ -248,7 +248,7 @@ exports! {
     }
 
     pub extern "C" fn gzdopen(fd: c_int, mode: CStrArg) -> gzFile {
-        if fd == -1 {
+        if fd < 0 {
             return ptr::null_mut();
         }
         // "<fd:N>", formatted on the stack: open() makes the one allocated copy.
