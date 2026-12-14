@@ -191,10 +191,11 @@ operating system byte is 19, as zlib writes it there; elsewhere it is 3 (Unix).
 
 ## How zlib-curtail was made
 
-Curtail ported zlib-curtail from zlib 1.3.1 with ReFactor TRust™, its tool for moving C libraries to Rust
-without changing what they do. zlib-curtail was checked against zlib 1.3.1 with real programs, including
-zlib's own tests, CPython, git, curl and libpng. It also passes the tests in this repository. Every
-deliberate difference from zlib 1.3.1 is listed, with its reason, in
+Curtail ported zlib-curtail from zlib 1.3.1 and verified it with
+[ReFactor TRust™](https://curtail.com/products/refactor-trust), its commercial tool for checking that a
+rewrite still behaves like the code it replaces. zlib-curtail was checked against zlib 1.3.1 with real
+programs, including zlib's own tests, CPython, git, curl and libpng. It also passes the tests in this
+repository. Every deliberate difference from zlib 1.3.1 is listed, with its reason, in
 [docs/DIFFERENCES.md](docs/DIFFERENCES.md).
 
 ReFactor TRust's behavioural differencing found three bugs in zlib 1.3.1 during the port, and its
