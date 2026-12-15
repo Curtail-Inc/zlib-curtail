@@ -53,6 +53,10 @@ pub fn adler32(adler: u64, data: &[u8]) -> u64 {
 /// block, what the lanes held before it. A byte's weight in `b` is the number of sums `a` it is part of:
 /// 16 for each later block, plus `16 - j` within its own. `data` is at most NMAX bytes, so the lanes
 /// stay within 32 bits.
+///
+/// Kept out of line: inlined into [`adler32`], the loop compiles to scalar code on baseline x86-64
+/// (SSE2) and on 64-bit ARM, while on its own it vectorises on both.
+#[inline(never)]
 fn sum(mut a: u64, mut b: u64, data: &[u8]) -> (u64, u64) {
     debug_assert!(data.len() <= NMAX);
     let (blocks, rest) = data.as_chunks::<16>();

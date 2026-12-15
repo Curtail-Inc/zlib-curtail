@@ -169,6 +169,8 @@ cargo test --workspace                # unit tests and doc tests of every crate
 tests/exports.sh "$PREFIX/lib/libz.so"   # exactly zlib 1.3.1's functions (libz.dylib on macOS)
 tests/c/run.sh "$PREFIX"              # a C program built with -lz, pkg-config and CMake prints
                                       # what it prints with zlib 1.3.1 (tests/c/expected/)
+tests/adler32-vectorised.sh target/release/libz.so   # Adler-32 compiled to vector code
+                                      # (libz.dylib on macOS; the unstripped build install.sh made)
 ```
 
 The engine also runs under Miri: `cargo +nightly miri test -p zlib-curtail-core --lib`.

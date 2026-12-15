@@ -4,6 +4,12 @@ All notable changes to zlib-curtail are listed here. The Rust crates (`zlib-curt
 semantic versioning from 0.5.0. The C library keeps the version of the zlib release whose interface
 and behavior it reproduces: 1.3.1.
 
+## Rust crates 0.5.2, C library 1.3.1 (2026-12-15)
+
+Adler-32 runs on vector instructions: SSE2 on x86_64 and NEON on 64-bit ARM. Inlined into `adler32`, its
+block sum compiled to scalar code on both, which made it about 20% slower than zlib 1.3.1 on an Intel Xeon
+E5-2630 v4. Checksums are unchanged. `tests/adler32-vectorised.sh` checks a build for the vector code.
+
 ## Rust crates 0.5.1, C library 1.3.1 (2026-12-07)
 
 Six more zlib 1.3.1 bugs that zlib 1.4 fixed now behave as in 1.4, as the release rule says. Each is
