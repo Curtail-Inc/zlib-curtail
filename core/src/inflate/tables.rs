@@ -73,20 +73,27 @@ impl Entry {
         Entry { bits, tag, val }
     }
 
+    /// Tested in zlib's order (inflate_fast's `op` tests): literals, then bases, the two kinds the
+    /// fast loop meets most, so each takes one test.
     #[inline(always)]
     pub const fn kind(self) -> Kind {
-        match self.tag {
-            0 => Kind::Literal(self.val),
-            1..=LINK_MAX => Kind::Link {
-                bits: self.tag,
-                offset: self.val,
-            },
-            END => Kind::EndOfBlock,
-            INVALID => Kind::Invalid,
-            t => Kind::Base {
+        let t = self.tag;
+        if t == 0 {
+            Kind::Literal(self.val)
+        } else if t & BASE != 0 {
+            Kind::Base {
                 base: self.val,
                 extra: t & 0x0f,
-            },
+            }
+        } else if t <= LINK_MAX {
+            Kind::Link {
+                bits: t,
+                offset: self.val,
+            }
+        } else if t == END {
+            Kind::EndOfBlock
+        } else {
+            Kind::Invalid
         }
     }
 
@@ -507,5 +514,29 @@ mod tests {
                 used: ENOUGH_DISTS
             })
         );
+    }
+
+    /// Every entry the tables are built from reads back as the kind it was made with.
+    #[test]
+    fn entry_kinds_read_back() {
+        let mut kinds = vec![Kind::EndOfBlock, Kind::Invalid];
+        for v in [0, 1, 18, 127, 255] {
+            kinds.push(Kind::Literal(v));
+        }
+        for bits in 1..=LINK_MAX {
+            for offset in [0, 1, 511, ENOUGH as u16 - 1] {
+                kinds.push(Kind::Link { bits, offset });
+            }
+        }
+        for extra in 0..=13 {
+            for base in [0, 1, 3, 258, 32769] {
+                kinds.push(Kind::Base { base, extra });
+            }
+        }
+        for kind in kinds {
+            assert_eq!(Entry::new(7, kind).kind(), kind, "{kind:?}");
+        }
+        assert_eq!(Entry::INVALID.kind(), Kind::Invalid);
+        assert_eq!(Entry::ZERO.kind(), Kind::Literal(0));
     }
 }

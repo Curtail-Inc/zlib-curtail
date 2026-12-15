@@ -56,43 +56,43 @@ pub fn copy_short(dst: &mut [u8], src: &[u8]) {
     }
 }
 
-/// `N` bytes of `out` from `from` to `to`, as one move.
+/// `N` bytes of `w` from `from` to `to`, as one move.
 #[inline(always)]
-fn chunk<const N: usize>(out: &mut [u8], from: usize, to: usize) {
-    let c: [u8; N] = *out[from..].first_chunk::<N>().expect("in the buffer");
-    *out[to..].first_chunk_mut::<N>().expect("in the buffer") = c;
+fn chunk<const N: usize>(w: &mut [u8], from: usize, to: usize) {
+    let c: [u8; N] = *w[from..].first_chunk::<N>().expect("in the buffer");
+    *w[to..].first_chunk_mut::<N>().expect("in the buffer") = c;
 }
 
 /// `len` bytes at `at` from `dist` bytes back in the same buffer. With `dist` at least the chunk size,
 /// each chunk's source is complete before it is read; the last chunk is aligned to the end of the
-/// match, so nothing past it is written (re-copied bytes get the same values).
+/// match, so nothing past it is written (re-copied bytes get the same values). All the moves are
+/// within `w`, the match and its source, which is taken once so the moves inside it need no checks.
 #[inline(always)]
 fn copy_from_output(out: &mut [u8], at: usize, dist: usize, len: usize) {
-    let src = at - dist;
+    let w = &mut out[at - dist..at + len];
     if dist >= 16 && len >= 16 {
         let mut i = 0;
         while i + 16 < len {
-            chunk::<16>(out, src + i, at + i);
+            chunk::<16>(w, i, dist + i);
             i += 16;
         }
-        chunk::<16>(out, src + len - 16, at + len - 16);
+        chunk::<16>(w, len - 16, dist + len - 16);
     } else if dist >= 8 && len >= 8 {
         let mut i = 0;
         while i + 8 < len {
-            chunk::<8>(out, src + i, at + i);
+            chunk::<8>(w, i, dist + i);
             i += 8;
         }
-        chunk::<8>(out, src + len - 8, at + len - 8);
+        chunk::<8>(w, len - 8, dist + len - 8);
     } else if dist >= 4 && len >= 4 {
         let mut i = 0;
         while i + 4 < len {
-            chunk::<4>(out, src + i, at + i);
+            chunk::<4>(w, i, dist + i);
             i += 4;
         }
-        chunk::<4>(out, src + len - 4, at + len - 4);
+        chunk::<4>(w, len - 4, dist + len - 4);
     } else {
         // A short period or a short match: byte by byte, each byte from one already written.
-        let w = &mut out[src..at + len];
         for i in dist..w.len() {
             w[i] = w[i - dist];
         }
@@ -165,6 +165,12 @@ pub fn fast(
     let mut bits = x.bits;
     let lmask = (1u64 << lenbits) - 1;
     let dmask = (1u64 << distbits) - 1;
+    // A root table holds an entry for every value of its bits, so a masked lookup is always within it.
+    // Checked once here, which lets the loop's root lookups go unchecked.
+    assert!(
+        lmask < lit.len() as u64 && dmask < dist_table.len() as u64,
+        "a root table covers its bits"
+    );
 
     macro_rules! pull {
         () => {{

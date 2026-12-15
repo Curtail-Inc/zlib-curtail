@@ -4,6 +4,13 @@ All notable changes to zlib-curtail are listed here. The Rust crates (`zlib-curt
 semantic versioning from 0.5.0. The C library keeps the version of the zlib release whose interface
 and behavior it reproduces: 1.3.1.
 
+## Rust crates 0.5.3, C library 1.3.1 (2026-12-15)
+
+Decompression is faster. The fast decode loop takes a match and its source as one slice, checks once
+that each root table covers its bits, and tests table entries in zlib's order, literals first. On an
+Intel Xeon E5-2630 v4, inflating a level 6 stream went from 1.10 to 1.01 of zlib 1.3.1's time; on an
+Apple M3 Pro, from 0.91 to 0.87. Output and every other behaviour are unchanged.
+
 ## Rust crates 0.5.2, C library 1.3.1 (2026-12-15)
 
 Adler-32 runs on vector instructions: SSE2 on x86_64 and NEON on 64-bit ARM. Inlined into `adler32`, its
