@@ -200,7 +200,7 @@ programs, including zlib's own tests, CPython, git, curl and libpng. It also pas
 repository. Every deliberate difference from zlib 1.3.1 is listed, with its reason, in
 [docs/DIFFERENCES.md](docs/DIFFERENCES.md).
 
-ReFactor TRust's behavioural differencing found three bugs in zlib 1.3.1 during the port, and its
+ReFactor TRust's behavioural differencing found two bugs in zlib 1.3.1 during the port, and its
 contract checks caught two more. zlib-curtail has none of the eleven zlib 1.3.1 bugs the port work
 identified. We also found another way to reach CVE-2026-85091 in zlib 1.3.1 and, independently of an
 earlier report, a signed overflow in zlib 1.4's `gzseek`. We posted both to the zlib project before
