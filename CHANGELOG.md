@@ -6,10 +6,11 @@ and behavior it reproduces: 1.3.1.
 
 ## Rust crates 0.5.3, C library 1.3.1 (2026-12-15)
 
-Decompression is faster. The fast decode loop takes a match and its source as one slice, checks once
-that each root table covers its bits, and tests table entries in zlib's order, literals first. On an
-Intel Xeon E5-2630 v4, inflating a level 6 stream went from 1.10 to 1.01 of zlib 1.3.1's time; on an
-Apple M3 Pro, from 0.91 to 0.87. Output and every other behaviour are unchanged.
+Decompression is faster on Intel Xeon and 64-bit ARM, and about 3% slower on AMD Ryzen. The fast decode
+loop takes a match and its source as one slice, checks once that each root table covers its bits, and
+tests table entries in zlib's order, literals first. Inflating a level 6 stream took this fraction of
+zlib 1.3.1's time: on an Intel Xeon E5-2630 v4, 1.10 before and 1.01 after; on an Apple M3 Pro, 0.92
+and 0.88; on an AMD Ryzen 9 5900, 1.14 and 1.18. Output and every other behaviour are unchanged.
 
 ## Rust crates 0.5.2, C library 1.3.1 (2026-12-15)
 
